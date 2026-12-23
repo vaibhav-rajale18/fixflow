@@ -10,8 +10,11 @@ let databaseReady = false
 try {
   await connectDB()
   databaseReady = true
-} catch {
-  console.error('MongoDB connection or index initialization failed. Verify MONGODB_URI, Atlas network access, and database permissions.')
+} catch (error) {
+  const authenticationFailed = error?.name === 'MongoServerError' && /authentication failed|bad auth/i.test(error.message ?? '')
+  console.error(authenticationFailed
+    ? 'MongoDB authentication failed. Verify the Atlas database username/password and URL-encode reserved characters.'
+    : 'MongoDB connection or index initialization failed. Verify MONGODB_URI, Atlas network access, and database permissions.')
   await mongoose.disconnect()
   process.exitCode = 1
 }
