@@ -1,0 +1,10 @@
+import 'dotenv/config'
+import { createHttpServer } from './realtime.js'
+import app from './app.js'
+import { connectDB } from './config/database.js'
+
+if (!process.env.MONGODB_URI || !process.env.CLIENT_ORIGIN || !(process.env.JWT_SECRET?.length >= 32))
+  throw new Error('Configure MONGODB_URI, CLIENT_ORIGIN and a random JWT_SECRET (32+ characters).')
+await connectDB()
+const port = process.env.PORT || 5000
+createHttpServer(app).listen(port, () => console.log('FixFlow API listening on port', port))

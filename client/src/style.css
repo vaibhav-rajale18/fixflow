@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@layer base {
+  body { @apply bg-white font-sans text-teal-950 antialiased }
+  h1 { @apply text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight }
+  h2, h3 { @apply tracking-tight }
+  button, label, legend { @apply text-sm font-semibold }
+  button { @apply cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-60 }
+  :is(button,a,input,select,textarea):focus-visible { @apply outline-2 outline-offset-2 outline-teal-700 }
+  button[aria-busy="true"] { @apply cursor-wait }
+  button[aria-busy="true"]::before {
+    @apply mr-2 inline-block size-4 shrink-0 rounded-full border-2 border-current border-r-transparent align-middle motion-safe:animate-spin content-[''];
+  }
+}
+
+@layer components {
+  .field {
+    @apply mt-1.5 flex items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-slate-500 shadow-xs focus-within:border-teal-700 focus-within:ring-3 focus-within:ring-teal-100;
+  }
+  .field input { @apply min-w-0 flex-1 py-3 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-none }
+  .panel { @apply min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 }
+  .panel label { @apply min-w-0 }
+  .control {
+    @apply mt-1.5 block min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base font-normal text-slate-900 shadow-xs placeholder:text-slate-500 focus:border-teal-700 focus:ring-3 focus:ring-teal-100 focus-visible:outline-none sm:text-sm;
+  }
+  .primary { @apply min-h-11 rounded-xl bg-teal-800 px-5 py-3 text-white shadow-sm enabled:hover:bg-teal-900 }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize }
+  .empty { @apply flex min-h-36 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm leading-relaxed text-slate-600 }
+  .skeleton { @apply h-28 rounded-2xl border border-slate-200 bg-slate-100 motion-safe:animate-pulse }
+  [role="alert"] { @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 }
+  .admin-table :is(th,td) { @apply min-w-28 max-w-64 px-3 py-4 wrap-anywhere }
+  .admin-table tbody tr { @apply border-b border-slate-100 hover:bg-teal-50/50 }
+  @media (width < 48rem) {
+    .admin-table thead { @apply sr-only }
+    .admin-table, .admin-table tbody { @apply block }
+    .admin-table tbody tr { @apply block border-t border-b-0 border-slate-200 py-3 }
+    .admin-table td { @apply flex max-w-none items-center justify-between gap-3 px-0 py-2 text-right }
+    .admin-table td::before { @apply shrink-0 text-xs font-medium text-slate-600 content-[attr(data-label)] }
+    .admin-table button { @apply min-h-10 }
+  }
+}
